@@ -17,7 +17,11 @@ podem ser resolvidas com regras simples e quais decisões devem permanecer sob
 responsabilidade da instituição. A recomendação será fundamentada em testes com
 mensagens fictícias e na análise das consequências de possíveis erros.
 
-## Documentação
+## Estrutura do repositório
 
-O [memorando técnico](MEMORANDO_TECNICO.md) descreve o fluxo atual de atendimento
-e as seis atividades que a instituição pretende avaliar.
+| Arquivo | Descrição |
+|---|---|
+| [README.md](README.md) | Apresentação geral do projeto. |
+| [MEMORANDO_TECNICO.md](MEMORANDO_TECNICO.md) | Análise técnica das funcionalidades propostas. |
+| [prompts/classificacao-v1.md](prompts/classificacao-v1.md) | Primeira versão do prompt de classificação. |
+| [testes/casos.md](testes/casos.md) | Mensagens fictícias e resultados esperados. |

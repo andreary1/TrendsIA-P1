@@ -200,3 +200,45 @@ Os experimentos deverão verificar se os benefícios da interpretação
 semântica justificam a complexidade adicional da utilização de
 inteligência artificial, considerando especialmente mensagens
 ambíguas, incompletas e com múltiplos assuntos.
+
+## 6. Desenvolvimento dos prompts protótipos
+
+### 6.1. Primeira versão do prompt
+
+A primeira versão do prompt foi desenvolvida para investigar
+a capacidade de um modelo de linguagem de classificar mensagens
+estudantis a partir de seu conteúdo textual.
+
+Sua estrutura foi dividida em quatro componentes.
+
+| Componente | Finalidade |
+|---|---|
+| Contexto | Apresentar o ambiente institucional em que a tarefa está inserida. |
+| Tarefa | Definir a identificação do assunto principal como objetivo. |
+| Instruções | Delimitar as categorias disponíveis e os limites de atuação do modelo. |
+| Formato da resposta | Padronizar a apresentação da categoria e de sua justificativa. |
+
+Optou-se inicialmente por uma classificação de categoria única,
+acompanhada de uma justificativa textual. Essa abordagem permite
+observar como o modelo interpreta as mensagens e quais elementos
+do texto utiliza para fundamentar suas classificações.
+
+A primeira versão também estabelece restrições quanto à tomada
+de decisões acadêmicas e financeiras, considerando os possíveis
+impactos dessas ações sobre os estudantes.
+
+O prompt completo está disponível em
+[Classificação V1](prompts/classificacao-v1.md).
+
+### 6.2. Planejamento dos testes iniciais
+
+Foram elaborados três casos fictícios com diferentes níveis de
+complexidade, abrangendo uma solicitação objetiva, uma mensagem
+ambígua e uma solicitação envolvendo uma decisão acadêmica.
+
+Os resultados esperados foram definidos antes da execução dos
+experimentos, de modo a permitir uma avaliação fundamentada das
+respostas produzidas pelo modelo.
+
+Os casos completos estão disponíveis em
+[Casos de teste](testes/casos.md).
