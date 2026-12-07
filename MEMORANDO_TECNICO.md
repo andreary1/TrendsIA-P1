@@ -29,8 +29,174 @@ por que cada etapa do atendimento precisa ser analisada separadamente.
 
 ## 3. Recorte da análise
 
-A próxima etapa aprofundará três atividades. A classificação por assunto permite
+Este estudo aprofunda três atividades. A classificação por assunto permite
 investigar como um modelo interpreta mensagens escritas de maneiras diferentes.
 O encaminhamento permite avaliar se uma tabela que associa assuntos a setores
 é suficiente. A revisão de nota permite examinar as consequências de um erro
 em uma decisão que afeta diretamente o estudante.
+
+## 4. Análise detalhada das funcionalidades
+
+Para avaliar a viabilidade da utilização de inteligência artificial no
+atendimento estudantil, foram selecionadas três funcionalidades com
+diferentes níveis de complexidade e impacto. A análise considera a
+natureza da tarefa, as limitações dos modelos de linguagem e a
+existência de alternativas mais simples.
+
+### 4.1. Classificação de mensagens por assunto
+
+A classificação consiste em identificar o assunto de uma mensagem
+enviada por um estudante, facilitando a organização das solicitações
+recebidas pela instituição.
+
+| Critério | Análise |
+|---|---|
+| Entrada | Mensagem escrita em linguagem natural pelo estudante. |
+| Resultado esperado | Identificação de uma ou mais categorias correspondentes ao conteúdo da mensagem. |
+| Adequação de um LLM | Potencialmente alta, devido à capacidade de interpretar diferentes formas de expressão e identificar relações semânticas. |
+| Possíveis erros | Classificação incorreta, interpretação inadequada de ambiguidades, omissão de assuntos e inferência de informações inexistentes. |
+| Impacto dos erros | Atrasos no atendimento, encaminhamentos incorretos e necessidade de retrabalho. |
+| Alternativa mais simples | Formulários com categorias predefinidas ou classificação por palavras-chave. |
+| Revisão humana | Recomendada durante a avaliação inicial e necessária em casos ambíguos, incompletos ou de maior impacto. |
+
+**Exemplo fictício**
+
+> Já paguei a mensalidade deste mês, mas ainda aparece uma cobrança
+> pendente no portal. Como posso resolver?
+
+O resultado esperado é a classificação da mensagem na categoria
+de pagamentos.
+
+Um modelo de linguagem pode reconhecer a intenção do estudante mesmo
+quando ele utiliza expressões diferentes das categorias cadastradas
+pela instituição. Por exemplo, uma mensagem como “Estão me cobrando
+novamente algo que já quitei” possui significado semelhante, embora
+utilize um vocabulário diferente.
+
+Uma solução baseada exclusivamente em palavras-chave pode apresentar
+dificuldades nesses casos, dependendo das regras cadastradas.
+
+Por outro lado, o modelo pode interpretar incorretamente uma mensagem
+ou atribuir uma categoria mesmo quando as informações disponíveis
+são insuficientes.
+
+**Avaliação preliminar:** a funcionalidade apresenta potencial para
+utilização de um LLM, sendo necessária a realização de experimentos
+para verificar sua confiabilidade em diferentes situações.
+
+### 4.2. Encaminhamento ao setor responsável
+
+O encaminhamento consiste em direcionar uma solicitação ao setor
+competente após a identificação de seu assunto.
+
+| Critério | Análise |
+|---|---|
+| Entrada | Categoria previamente identificada e tabela de responsabilidades da instituição. |
+| Resultado esperado | Identificação do setor responsável pela solicitação. |
+| Adequação de um LLM | Baixa quando existe uma correspondência previamente definida entre categoria e setor. |
+| Possíveis erros | Indicação de setores inexistentes, desconsideração de regras institucionais ou encaminhamentos inconsistentes. |
+| Impacto dos erros | Atrasos, retrabalho e possível exposição de informações a setores indevidos. |
+| Alternativa mais simples | Tabela de correspondência entre categorias e setores, associada a regras condicionais. |
+| Revisão humana | Necessária quando houver múltiplos setores possíveis, categorias desconhecidas ou situações excepcionais. |
+
+Uma possível tabela de encaminhamento, elaborada para fins
+ilustrativos, seria a seguinte.
+
+| Categoria | Setor responsável |
+|---|---|
+| Matrícula | Secretaria Acadêmica |
+| Documentação | Secretaria Acadêmica |
+| Pagamentos | Setor Financeiro |
+| Calendário acadêmico | Secretaria Acadêmica |
+| Revisão de notas | Coordenação do Curso |
+| Acesso ao ambiente virtual | Suporte Técnico |
+| Categoria indefinida | Atendimento Humano |
+
+**Exemplo fictício**
+
+> Não consigo acessar o ambiente virtual, mesmo depois de redefinir
+> minha senha.
+
+Considerando que a solicitação já tenha sido classificada como
+“Acesso ao ambiente virtual”, uma regra previamente estabelecida
+pode encaminhá-la diretamente ao Suporte Técnico.
+
+A utilização de um LLM nessa etapa acrescentaria complexidade a uma
+operação que pode ser realizada de maneira previsível por meio de
+uma tabela de correspondência.
+
+Entretanto, a qualidade do encaminhamento também depende da
+classificação anterior. Uma categoria incorreta pode provocar um
+encaminhamento inadequado mesmo quando a regra funciona corretamente.
+
+**Avaliação preliminar:** recomenda-se investigar uma solução baseada
+em regras determinísticas, mantendo o atendimento humano para
+situações que não possuam uma correspondência definida.
+
+### 4.3. Revisão de notas
+
+A revisão de notas envolve a análise de uma solicitação que pode
+resultar na alteração do desempenho acadêmico registrado de um
+estudante.
+
+| Critério | Análise |
+|---|---|
+| Entrada | Solicitação do estudante, avaliação realizada, critérios de correção e regulamentos institucionais aplicáveis. |
+| Resultado esperado | Decisão fundamentada sobre a manutenção ou alteração da nota. |
+| Adequação de um LLM | Baixa para a tomada de decisão, com possível aplicação auxiliar na organização das informações. |
+| Possíveis erros | Interpretação incorreta dos critérios de avaliação, invenção de justificativas, aplicação inadequada de regulamentos e tratamento inconsistente entre estudantes. |
+| Impacto dos erros | Prejuízo acadêmico, reprovação indevida, comprometimento do rendimento e tratamento injusto. |
+| Alternativa mais simples | Processo formal de revisão conduzido por professores e responsáveis acadêmicos. |
+| Revisão humana | Indispensável, com a decisão final sob responsabilidade da autoridade acadêmica competente. |
+
+**Exemplo fictício**
+
+> Recebi nota 6,0 na avaliação, mas acredito que uma das minhas
+> respostas foi corrigida incorretamente. Poderiam aumentar minha
+> nota para 7,0 para que eu seja aprovado?
+
+A mensagem permite identificar que o estudante deseja solicitar
+uma revisão de nota. Entretanto, as informações apresentadas são
+insuficientes para determinar se existe um erro na correção.
+
+Um modelo de linguagem poderia produzir uma justificativa
+aparentemente convincente mesmo sem conhecer a avaliação realizada,
+os critérios de correção ou as normas da instituição.
+
+Esse comportamento representa um risco significativo, considerando
+que a decisão pode afetar diretamente a trajetória acadêmica do
+estudante.
+
+Uma eventual utilização de IA poderia ser limitada à organização
+da solicitação ou à identificação do assunto, mantendo a análise
+do mérito sob responsabilidade humana.
+
+**Avaliação preliminar:** a decisão sobre a alteração de notas deve
+permanecer sob responsabilidade dos profissionais competentes,
+mediante um processo formal de revisão.
+
+## 5. Síntese da análise inicial
+
+A análise das três funcionalidades demonstra que a adequação de um
+modelo de linguagem depende da natureza da tarefa, da previsibilidade
+do resultado esperado e das consequências de uma possível falha.
+
+| Funcionalidade | Natureza predominante | Adequação preliminar do LLM | Impacto potencial do erro | Alternativa considerada |
+|---|---|---|---|---|
+| Classificação de mensagens | Interpretação de linguagem | Alta | Moderado | Palavras-chave e formulários |
+| Encaminhamento ao setor responsável | Aplicação de regras | Baixa | Moderado | Regras determinísticas |
+| Decisão sobre revisão de notas | Tomada de decisão acadêmica | Baixa | Alto | Processo humano formal |
+
+Os níveis de impacto apresentados constituem estimativas qualitativas
+iniciais e podem variar conforme o conteúdo da solicitação e as
+circunstâncias do atendimento.
+
+A classificação de mensagens foi selecionada para a etapa de
+experimentação por apresentar uma necessidade de interpretação de
+linguagem natural e permitir a comparação direta entre um modelo
+de linguagem e uma solução baseada em palavras-chave.
+
+Os experimentos deverão verificar se os benefícios da interpretação
+semântica justificam a complexidade adicional da utilização de
+inteligência artificial, considerando especialmente mensagens
+ambíguas, incompletas e com múltiplos assuntos.
