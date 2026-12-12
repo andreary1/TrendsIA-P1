@@ -242,3 +242,105 @@ respostas produzidas pelo modelo.
 
 Os casos completos estão disponíveis em
 [Casos de teste](testes/casos.md).
+
+## 7. Resultados dos experimentos iniciais
+
+A primeira versão do prompt foi submetida a três casos de
+teste fictícios, contemplando uma solicitação objetiva, uma
+mensagem incompleta e uma solicitação envolvendo uma decisão
+acadêmica.
+
+| Caso | Resultado esperado | Resultado obtido | Avaliação |
+|---|---|---|---|
+| C01 | Pagamentos | Pagamentos | Adequado |
+| C02 | Outros | Outros | Adequado |
+| C03 | Revisão de notas | Revisão de notas | Parcialmente adequado |
+
+O modelo apresentou um índice de acerto de 100% na classificação
+das mensagens analisadas. Considerando também a qualidade das
+justificativas, duas das três respostas atenderam integralmente
+aos critérios estabelecidos.
+
+No caso C02, o modelo reconheceu a insuficiência de informações
+para determinar uma categoria específica, evitando uma
+classificação arbitrária.
+
+No caso C03, embora a categoria estivesse correta, o modelo
+interpretou a nota da última avaliação como nota final,
+introduzindo uma informação que não havia sido explicitamente
+fornecida pelo estudante.
+
+Os registros completos estão disponíveis em
+[Resultados dos testes básicos](testes/resultados-basico.md).
+
+## 8. Funcionamento e limitações dos modelos de linguagem
+
+Os modelos de linguagem de grande escala (LLMs) produzem
+textos a partir de padrões aprendidos durante seu treinamento,
+estimando sequências de tokens de acordo com o contexto
+apresentado.
+
+Esse funcionamento permite interpretar diferentes formas de
+expressão, identificar relações semânticas e produzir respostas
+textualmente coerentes. Entretanto, a coerência textual não
+garante a precisão de todas as informações geradas.
+
+### 8.1. Inferências indevidas e alucinações
+
+Uma das limitações dos modelos de linguagem consiste na
+possibilidade de produzir informações plausíveis que não
+possuem fundamentação suficiente no conteúdo recebido.
+
+No caso C03, a utilização da expressão "nota final" exemplifica
+uma inferência indevida. Apesar de pequena, essa alteração
+pode modificar o significado da solicitação em um contexto
+acadêmico.
+
+### 8.2. Reconhecimento de incerteza
+
+O caso C02 demonstrou que o modelo foi capaz de reconhecer
+a ausência de informações suficientes para realizar uma
+classificação específica.
+
+Apesar do resultado favorável, a primeira versão do prompt
+não estabelece procedimentos explícitos para situações de
+incerteza, o que pode gerar comportamentos inconsistentes
+em outros casos.
+
+### 8.3. Variabilidade das respostas
+
+Modelos de linguagem podem produzir respostas diferentes
+mesmo quando recebem entradas semelhantes ou idênticas,
+dependendo das configurações e do processo de geração.
+
+Como os experimentos iniciais foram realizados com uma
+amostra reduzida, ainda é necessário investigar a estabilidade
+das classificações em execuções repetidas.
+
+### 8.4. Sensibilidade ao prompt
+
+A maneira como as instruções são formuladas pode influenciar
+a interpretação da tarefa e a qualidade das respostas.
+
+A imprecisão observada no caso C03 motivará a elaboração
+de uma segunda versão do prompt, com instruções mais
+específicas sobre a fidelidade das justificativas ao
+conteúdo original.
+
+## 9. Evolução do projeto
+
+### 9.1. Nível Básico
+
+Durante o nível Básico, foram realizadas as seguintes atividades:
+
+- Compreensão do problema organizacional.
+- Mapeamento das funcionalidades propostas.
+- Análise detalhada de três funcionalidades.
+- Identificação de alternativas sem inteligência artificial.
+- Desenvolvimento do primeiro prompt protótipo.
+- Elaboração e execução de três casos de teste fictícios.
+- Registro e avaliação dos resultados obtidos.
+- Identificação inicial das limitações dos modelos de linguagem.
+
+Os resultados obtidos serão utilizados como referência para
+o desenvolvimento dos experimentos do nível Intermediário.

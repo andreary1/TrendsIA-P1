@@ -25,3 +25,35 @@ mensagens fictícias e na análise das consequências de possíveis erros.
 | [MEMORANDO_TECNICO.md](MEMORANDO_TECNICO.md) | Análise técnica das funcionalidades propostas. |
 | [prompts/classificacao-v1.md](prompts/classificacao-v1.md) | Primeira versão do prompt de classificação. |
 | [testes/casos.md](testes/casos.md) | Mensagens fictícias e resultados esperados. |
+| [testes/resultados-basico.md](testes/resultados-basico.md) | Registro e análise dos experimentos iniciais. |
+
+## Ferramentas utilizadas
+
+- Google Gemini — execução dos prompts experimentais.
+- Git — controle de versão.
+- GitHub — hospedagem e acompanhamento da evolução do projeto.
+- Markdown — elaboração da documentação técnica.
+- ChatGPT — apoio à estruturação e revisão da documentação.
+
+## Como reproduzir os testes
+
+1. Acesse o arquivo [classificacao-v1.md](prompts/classificacao-v1.md).
+2. Copie o conteúdo do prompt.
+3. Selecione uma mensagem disponível em [casos.md](testes/casos.md).
+4. Substitua o campo `{{mensagem}}` pela mensagem selecionada.
+5. Abra uma nova conversa no Google Gemini.
+6. Execute o prompt completo.
+7. Registre a resposta obtida.
+8. Compare o resultado com os critérios e resultados esperados.
+9. Repita o procedimento para os demais casos.
+
+Devido à natureza probabilística dos modelos de linguagem,
+as respostas podem apresentar variações entre execuções.
+
+## Evolução do projeto
+
+| Nível | Descrição | Status |
+|---|---|---|
+| Básico | Análise inicial e experimentação do primeiro prompt | Concluído |
+| Intermediário | Iteração de prompts e avaliação comparativa | Pendente |
+| Avançado | Governança, riscos e recomendação técnica final | Pendente |
