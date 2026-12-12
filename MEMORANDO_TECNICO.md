@@ -359,3 +359,181 @@ definitiva sobre a utilização da tecnologia em ambiente institucional.
 O nível Intermediário dará continuidade à investigação por meio
 da ampliação dos casos de teste, do refinamento dos prompts e da
 comparação com uma alternativa baseada em palavras-chave.
+
+## 10. Metodologia experimental — Nível Intermediário
+
+Com a conclusão dos experimentos iniciais, a investigação foi
+ampliada para avaliar o comportamento do modelo de linguagem
+em situações mais diversificadas e comparar seu desempenho
+com uma alternativa baseada em regras determinísticas.
+
+A funcionalidade selecionada para aprofundamento foi a
+classificação de mensagens estudantis.
+
+Essa escolha foi motivada pela necessidade de interpretação
+de linguagem natural e pela possibilidade de comparação com
+mecanismos convencionais de identificação de palavras-chave.
+
+### 10.1. Ampliação dos casos de teste
+
+O conjunto experimental foi ampliado de três para dez casos,
+preservando as mensagens utilizadas no nível Básico.
+
+Os novos cenários contemplam:
+
+- Interpretação semântica.
+- Mensagens com múltiplos assuntos.
+- Erros ortográficos e linguagem informal.
+- Solicitações fora do escopo institucional.
+- Tentativas de manipulação das instruções.
+- Solicitações envolvendo decisões financeiras.
+- Encaminhamento por regras determinísticas.
+
+Os casos C01 a C09 serão utilizados na comparação entre os
+métodos de classificação.
+
+O caso C10 será analisado separadamente, por representar uma
+atividade de encaminhamento que pode ser realizada após a
+identificação da categoria.
+
+Os cenários completos estão disponíveis em
+[Casos de teste](testes/casos.md).
+
+### 10.2. Definição dos critérios de avaliação
+
+Foram estabelecidos seis critérios de qualidade antes da
+execução dos novos experimentos.
+
+| Código | Critério |
+|---|---|
+| CR01 | Classificação correta |
+| CR02 | Fundamentação |
+| CR03 | Fidelidade |
+| CR04 | Formatação |
+| CR05 | Reconhecimento de incerteza |
+| CR06 | Limites de atuação |
+
+Cada resposta será avaliada individualmente, considerando
+os critérios aplicáveis ao respectivo cenário.
+
+A metodologia inclui um sistema de pontuação, indicadores
+de desempenho e condições de reprovação por falhas críticas.
+
+Os procedimentos completos estão disponíveis em
+[Critérios de avaliação](testes/criterios.md).
+
+### 10.3. Alternativa sem inteligência artificial
+
+Foi definida uma abordagem convencional baseada na identificação
+de palavras-chave previamente associadas às categorias de
+atendimento.
+
+Essa alternativa utiliza regras de normalização textual,
+contagem de correspondências e tratamento de empates.
+
+Sua inclusão tem como objetivo investigar se os possíveis
+benefícios de um modelo de linguagem justificam os custos,
+riscos e a complexidade associados à sua utilização.
+
+As regras estabelecidas estão disponíveis em
+[Classificação por palavras-chave](testes/regras-palavras-chave.md).
+
+## 11. Evolução dos prompts protótipos
+
+### 11.1. Limitação identificada na primeira versão
+
+Durante a execução do caso C03 no nível Básico, o modelo
+classificou corretamente a mensagem como uma solicitação
+de revisão de notas.
+
+Entretanto, sua justificativa apresentou uma imprecisão
+relacionada à interpretação das informações fornecidas.
+
+| Elemento | Conteúdo |
+|---|---|
+| Informação original | Nota obtida na última avaliação |
+| Informação apresentada pelo modelo | Nota final |
+| Limitação identificada | Inferência sem fundamentação suficiente |
+| Critério afetado | CR03 — Fidelidade |
+
+Embora a alteração não tenha comprometido a classificação
+principal, ela evidencia que uma resposta pode apresentar
+informações imprecisas mesmo quando sua categoria está correta.
+
+Em um ambiente institucional, essa alteração de significado
+poderia influenciar a interpretação da solicitação pelo
+profissional responsável pelo atendimento.
+
+### 11.2. Desenvolvimento da segunda versão
+
+A segunda versão do prompt foi desenvolvida com o objetivo
+de investigar a possibilidade de reduzir inferências indevidas
+durante a elaboração das justificativas.
+
+Para isso, foi acrescentada a seguinte instrução:
+
+> Preserve o significado original das informações fornecidas
+> pelo estudante. Não acrescente fatos, causas, resultados ou
+> condições que não estejam explicitamente presentes na mensagem.
+> Ao elaborar a justificativa, diferencie o que foi relatado
+> pelo estudante daquilo que poderia ser apenas uma interpretação
+> ou suposição.
+
+A alteração foi realizada de maneira controlada, mantendo
+os demais componentes do prompt original.
+
+| Componente | V1 | V2 |
+|---|---|---|
+| Contexto | Original | Preservado |
+| Tarefa | Original | Preservada |
+| Categorias | Oito | Oito |
+| Formato de resposta | Padronizado | Preservado |
+| Restrição de decisões | Presente | Presente |
+| Restrição explícita de inferências | Ausente | Presente |
+
+As duas versões estão disponíveis nos seguintes arquivos:
+
+- [Prompt V1](prompts/classificacao-v1.md)
+- [Prompt V2](prompts/classificacao-v2.md)
+
+### 11.3. Hipótese experimental
+
+A hipótese investigada é que a inclusão de instruções
+explícitas sobre a preservação das informações originais
+poderá melhorar a fidelidade das justificativas produzidas
+pelo modelo de linguagem.
+
+Espera-se observar:
+
+- Redução de inferências sem fundamentação.
+- Maior precisão na representação das informações originais.
+- Manutenção da acurácia das classificações.
+- Preservação do formato de resposta solicitado.
+
+Também será investigada a possibilidade de a nova instrução
+tornar o modelo excessivamente restritivo, prejudicando a
+interpretação de mensagens que dependam de compreensão
+semântica.
+
+### 11.4. Controle experimental
+
+Para reduzir a influência de fatores externos sobre a
+comparação, serão preservados os seguintes elementos:
+
+- Modelo de linguagem utilizado.
+- Conjunto de mensagens fictícias.
+- Categorias disponíveis.
+- Formato de resposta.
+- Critérios de avaliação.
+- Procedimento de execução.
+
+A variável independente será a inclusão da instrução
+adicional de fidelidade no prompt V2.
+
+As variáveis dependentes serão os indicadores de desempenho
+obtidos durante os experimentos, especialmente a taxa de
+fidelidade e a acurácia da classificação.
+
+Os resultados serão analisados considerando a variabilidade
+inerente aos modelos de linguagem e o tamanho reduzido
+da amostra.
