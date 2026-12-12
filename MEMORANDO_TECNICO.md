@@ -2,7 +2,8 @@
 
 **Destinatário:** Direção da instituição de ensino digital  
 **Autor:** André Ary Castelo  
-**Etapa:** Nível Básico — compreensão do problema
+**Etapa atual:** Nível Básico  
+**Status da etapa:** Concluída
 
 ## 1. Fluxo atual de atendimento
 
@@ -344,3 +345,17 @@ Durante o nível Básico, foram realizadas as seguintes atividades:
 
 Os resultados obtidos serão utilizados como referência para
 o desenvolvimento dos experimentos do nível Intermediário.
+
+### 9.2. Considerações finais do nível Básico
+
+Os resultados iniciais demonstraram o potencial dos modelos de
+linguagem para a classificação de mensagens estudantis. Entretanto,
+a imprecisão identificada no caso C03 evidenciou a necessidade de
+avaliar a fidelidade das justificativas produzidas.
+
+A quantidade limitada de experimentos ainda impede uma recomendação
+definitiva sobre a utilização da tecnologia em ambiente institucional.
+
+O nível Intermediário dará continuidade à investigação por meio
+da ampliação dos casos de teste, do refinamento dos prompts e da
+comparação com uma alternativa baseada em palavras-chave.
