@@ -19,13 +19,21 @@ mensagens fictícias e na análise das consequências de possíveis erros.
 
 ## Estrutura do repositório
 
+## Estrutura do repositório
+
 | Arquivo | Descrição |
 |---|---|
 | [README.md](README.md) | Apresentação geral do projeto. |
-| [MEMORANDO_TECNICO.md](MEMORANDO_TECNICO.md) | Análise técnica das funcionalidades propostas. |
-| [prompts/classificacao-v1.md](prompts/classificacao-v1.md) | Primeira versão do prompt de classificação. |
-| [testes/casos.md](testes/casos.md) | Mensagens fictícias e resultados esperados. |
-| [testes/resultados-basico.md](testes/resultados-basico.md) | Registro e análise dos experimentos iniciais. |
+| [MEMORANDO_TECNICO.md](MEMORANDO_TECNICO.md) | Análise técnica e recomendações. |
+| [classificacao-v1.md](prompts/classificacao-v1.md) | Primeira versão do prompt. |
+| [classificacao-v2.md](prompts/classificacao-v2.md) | Segunda versão do prompt. |
+| [casos.md](testes/casos.md) | Dez casos de teste fictícios. |
+| [criterios.md](testes/criterios.md) | Critérios e metodologia de avaliação. |
+| [regras-palavras-chave.md](testes/regras-palavras-chave.md) | Alternativa convencional de classificação. |
+| [resultados-basico.md](testes/resultados-basico.md) | Resultados dos testes iniciais. |
+| [respostas-v1.md](testes/respostas-v1.md) | Respostas originais do V1 no Intermediário. |
+| [respostas-v2.md](testes/respostas-v2.md) | Respostas originais do V2. |
+| [comparacao-intermediario.md](testes/comparacao-intermediario.md) | Análise comparativa dos experimentos. |
 
 ## Ferramentas utilizadas
 
@@ -35,25 +43,26 @@ mensagens fictícias e na análise das consequências de possíveis erros.
 - Markdown — elaboração da documentação técnica.
 - ChatGPT — apoio à estruturação e revisão da documentação.
 
-## Como reproduzir os testes
+## Como reproduzir os experimentos
 
-1. Acesse o arquivo [classificacao-v1.md](prompts/classificacao-v1.md).
-2. Copie o conteúdo do prompt.
-3. Selecione uma mensagem disponível em [casos.md](testes/casos.md).
-4. Substitua o campo `{{mensagem}}` pela mensagem selecionada.
-5. Abra uma nova conversa no Google Gemini.
-6. Execute o prompt completo.
-7. Registre a resposta obtida.
-8. Compare o resultado com os critérios e resultados esperados.
-9. Repita o procedimento para os demais casos.
+1. Acesse os prompts disponíveis na pasta `prompts/`.
+2. Consulte as mensagens fictícias em `testes/casos.md`.
+3. Substitua o campo `{{mensagem}}` pela mensagem selecionada.
+4. Execute cada combinação de prompt e caso em uma nova conversa.
+5. Utilize o mesmo modelo para ambas as versões.
+6. Registre integralmente as respostas dos casos C01 a C09.
+7. Avalie os resultados conforme `testes/criterios.md`.
+8. Aplique as regras definidas em `testes/regras-palavras-chave.md`.
+9. Execute o C10 mediante consulta à tabela de encaminhamento.
+10. Compare os resultados com os registros experimentais.
 
-Devido à natureza probabilística dos modelos de linguagem,
-as respostas podem apresentar variações entre execuções.
+As respostas podem apresentar variações entre execuções,
+considerando as características dos modelos de linguagem.
 
 ## Evolução do projeto
 
-| Nível | Descrição | Status |
-|---|---|---|
-| Básico | Análise inicial e experimentação do primeiro prompt | Concluído |
-| Intermediário | Iteração de prompts e avaliação comparativa | Pendente |
-| Avançado | Governança, riscos e recomendação técnica final | Pendente |
+| Nível | Descrição | Status | Tag |
+|---|---|---|---|
+| Básico | Análise inicial e primeiros experimentos | Concluído | `p1-basico` |
+| Intermediário | Iteração de prompts e avaliação comparativa | Concluído | `p1-intermediario` |
+| Avançado | Governança, riscos e recomendação final | Pendente | `p1-avancado` |
