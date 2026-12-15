@@ -2,7 +2,7 @@
 
 **Destinatário:** Direção da instituição de ensino digital  
 **Autor:** André Ary Castelo  
-**Etapa atual:** Nível Básico  
+**Etapa atual:** Nível Intermediário  
 **Status da etapa:** Concluída
 
 ## 1. Fluxo atual de atendimento
@@ -537,3 +537,107 @@ fidelidade e a acurácia da classificação.
 Os resultados serão analisados considerando a variabilidade
 inerente aos modelos de linguagem e o tamanho reduzido
 da amostra.
+
+## 12. Resultados da avaliação comparativa
+
+Foram realizadas 28 avaliações experimentais, distribuídas
+entre as duas versões dos prompts, a classificação por
+palavras-chave e o encaminhamento determinístico.
+
+### 12.1. Desempenho das abordagens
+
+| Indicador | Palavras-chave | V1 | V2 |
+|---|---|---|---|
+| Classificações corretas | 7/9 | 9/9 | 9/9 |
+| Acurácia | 77,78% | 100% | 100% |
+| Fidelidade | N/A | 100% | 100% |
+| Respostas adequadas | N/A | 88,89% | 88,89% |
+| Qualidade média | N/A | 98,89% | 98,89% |
+
+Os resultados completos estão disponíveis na
+[análise comparativa dos experimentos](testes/comparacao-intermediario.md).
+
+### 12.2. Comparação com a alternativa convencional
+
+A solução por palavras-chave apresentou dificuldades na
+interpretação de mensagens que utilizavam vocabulário indireto
+ou apresentavam mais termos associados a uma categoria
+secundária.
+
+Essas limitações foram observadas nos casos C04 e C09.
+
+As duas versões dos prompts identificaram corretamente o
+assunto principal dessas mensagens, apresentando uma vantagem
+de 22,22 pontos percentuais na acurácia da classificação.
+
+A alternativa convencional apresentou vantagens potenciais
+relacionadas à previsibilidade, à facilidade de auditoria
+e à independência de serviços externos de inteligência
+artificial.
+
+### 12.3. Efeito da alteração do prompt
+
+A inclusão de uma instrução específica sobre fidelidade
+resultou em justificativas que explicitavam com maior
+frequência os limites das informações disponíveis.
+
+Entretanto, as duas versões apresentaram a mesma pontuação
+de qualidade e fidelidade.
+
+A hipótese de melhoria quantitativa permaneceu inconclusiva
+diante dos resultados obtidos.
+
+A primeira versão apresentou justificativas geralmente mais
+concisas, enquanto a segunda apresentou explicações mais
+detalhadas sobre as restrições da tarefa.
+
+### 12.4. Erros e limitações remanescentes
+
+A imprecisão identificada no caso C03 durante o nível Básico
+deixou de ocorrer na nova execução do V1.
+
+Esse comportamento evidencia a possibilidade de variação
+entre respostas e dificulta a atribuição de melhorias a uma
+única alteração nas instruções.
+
+No caso C09, ambas as versões evitaram aprovar ou negar
+um benefício financeiro, mas deixaram de indicar explicitamente
+a necessidade de análise humana.
+
+Uma possível melhoria futura consiste na inclusão de critérios
+objetivos de encaminhamento para situações que envolvam
+decisões acadêmicas ou financeiras.
+
+### 12.5. Funcionalidades resolvíveis sem IA
+
+O caso C10 demonstrou que o encaminhamento de uma solicitação
+previamente classificada como Documentação pode ser realizado
+por meio de uma tabela de correspondência.
+
+A utilização de regras determinísticas apresenta potencial
+para essa etapa devido à previsibilidade do resultado e
+à facilidade de manutenção das responsabilidades institucionais.
+
+As decisões relacionadas à revisão de notas e à concessão
+de benefícios financeiros deverão permanecer sob responsabilidade
+de profissionais autorizados.
+
+## 13. Considerações finais do nível Intermediário
+
+O nível Intermediário permitiu ampliar a investigação inicial
+por meio da definição de critérios mensuráveis, da elaboração
+de novos casos de teste e da comparação entre diferentes
+abordagens.
+
+Os resultados sugerem a possibilidade de uma solução híbrida,
+composta por modelos de linguagem para auxiliar na interpretação
+das mensagens, regras determinísticas para o encaminhamento
+e supervisão humana para situações de maior impacto.
+
+A pequena quantidade de casos avaliados ainda limita a
+generalização dos resultados.
+
+O nível Avançado aprofundará a análise dos riscos éticos,
+legais e operacionais, das medidas de governança e das
+condições necessárias para uma eventual realização de
+um piloto institucional.
